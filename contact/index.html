@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Italiana&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-12c">
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-16c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://on-design-works.com/#org", "name": "ON DESIGN WORKS", "alternateName": "オンデザインワークス", "url": "https://on-design-works.com/", "email": "info@on-design-works.com", "image": "https://on-design-works.com/assets/og.jpg", "logo": "https://on-design-works.com/assets/icon-512.png", "description": "建築パース・外観パース・3Dモデルの制作の外注を、全国からメールとオンラインで承る岡山の一級建築士の事業。建築会社のホームページ制作・運用も承ります。", "address": {"@type": "PostalAddress", "addressRegion": "岡山県", "addressLocality": "岡山市", "addressCountry": "JP"}, "areaServed": [{"@type": "Country", "name": "Japan"}, {"@type": "AdministrativeArea", "name": "岡山県"}, {"@type": "City", "name": "岡山市"}, {"@type": "City", "name": "倉敷市"}], "knowsAbout": ["建築パース", "外観パース", "3Dパース", "建築3Dモデル", "PLATEAU", "ホームページ制作"], "priceRange": "¥10,000〜", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "info@on-design-works.com", "availableLanguage": "ja"}}, {"@type": "WebSite", "@id": "https://on-design-works.com/#site", "url": "https://on-design-works.com/", "name": "ON DESIGN WORKS", "inLanguage": "ja", "publisher": {"@id": "https://on-design-works.com/#org"}}, {"@type": "WebPage", "@id": "https://on-design-works.com/contact/#page", "url": "https://on-design-works.com/contact/", "name": "お問い合わせ ｜ ON DESIGN WORKS", "description": "建築パース・周辺3D・ホームページ制作のご相談・お見積りは、メール（info@on-design-works.com）にて承ります。2営業日以内にご返信いたします。", "isPartOf": {"@id": "https://on-design-works.com/#site"}, "inLanguage": "ja", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://on-design-works.com/img/dusk.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://on-design-works.com/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://on-design-works.com/contact/"}]}]}</script>
 </head>
 <body class="sub">
@@ -36,6 +36,450 @@
 </div></header>
 <main id="main">
 <section class="ph" style="--ph:url(/img/dusk-640.jpg)"><div class="wrap"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">ホーム</a></li><li aria-current="page">お問い合わせ</li></ol></nav><p class="en" aria-hidden="true">Contact</p><h1>お問い合わせ</h1><p class="lead">ご相談・お見積りは無料です。お気軽にお問い合わせください。</p></div></section>
+<!--
+  ON DESIGN WORKS 問い合わせフォーム（図面添付つき）
+  貼る場所：/contact/index.html の <main> の中、「メールでお問い合わせください」のブロックの前
+  Form ID 設定済み（0ms1cbc0to0）。このまま /contact/index.html に貼れます
+-->
+<section class="odw-form" id="form" aria-labelledby="odw-form-title">
+  <style>
+    .odw-form{
+      --odw-bg:#111113; --odw-field:#0b0b0c; --odw-line:#26262a; --odw-line-strong:#3a3a40;
+      --odw-text:#e6e4df; --odw-sub:#9a9894; --odw-gold:#c9a56b; --odw-gold-soft:rgba(201,165,107,.12);
+      --odw-error:#e08a7a;
+      max-width:1200px; margin:0 auto; padding:72px 24px; color:var(--odw-text);
+      font-family:inherit; line-height:1.9; letter-spacing:.04em;
+    }
+    .odw-form *{box-sizing:border-box}
+    .odw-form__eyebrow{margin:0 0 8px; color:var(--odw-gold); font-size:13px; letter-spacing:.3em; text-transform:uppercase}
+    .odw-form__title{margin:0 0 16px; font-size:clamp(22px,3vw,30px); font-weight:400; letter-spacing:.12em}
+    .odw-form__lead{margin:0 0 40px; color:var(--odw-sub); font-size:15px}
+    .odw-form__panel{background:var(--odw-bg); border:1px solid var(--odw-line); padding:clamp(24px,5vw,56px)}
+    .odw-form__grid{display:grid; gap:28px 32px; grid-template-columns:1fr}
+    @media (min-width:760px){ .odw-form__grid--2{grid-template-columns:1fr 1fr} }
+    .odw-form fieldset{border:0; margin:0; padding:0; min-width:0}
+    .odw-form .odw-form__block{margin-top:40px; padding-top:40px; border-top:1px solid var(--odw-line)}
+    .odw-form__block[hidden]{display:none}
+    .odw-form__block-title{margin:0 0 24px; font-size:16px; font-weight:400; letter-spacing:.12em; color:var(--odw-text)}
+    .odw-form__block-title::before{content:"— "; color:var(--odw-gold)}
+    .odw-form__field{display:flex; flex-direction:column; gap:8px}
+    .odw-form label, .odw-form legend{font-size:14px; color:var(--odw-text)}
+    .odw-form legend{padding:0; margin-bottom:12px}
+    .odw-form__req, .odw-form__opt{display:inline-block; margin-left:10px; padding:0 8px; font-size:11px; line-height:20px; letter-spacing:.1em; vertical-align:2px}
+    .odw-form__req{color:#0b0b0c; background:var(--odw-gold)}
+    .odw-form__opt{color:var(--odw-sub); border:1px solid var(--odw-line-strong)}
+    .odw-form__hint{margin:0; font-size:12.5px; color:var(--odw-sub); line-height:1.7}
+    .odw-form input[type=text], .odw-form input[type=email], .odw-form input[type=tel],
+    .odw-form select, .odw-form textarea{
+      width:100%; padding:14px 16px; font:inherit; font-size:16px; letter-spacing:.03em;
+      color:var(--odw-text); background:var(--odw-field); border:1px solid var(--odw-line-strong); border-radius:0;
+      transition:border-color .2s, box-shadow .2s;
+    }
+    .odw-form select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--odw-gold) 50%),linear-gradient(135deg,var(--odw-gold) 50%,transparent 50%);
+      background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%; background-size:6px 6px; background-repeat:no-repeat; padding-right:44px}
+    .odw-form textarea{min-height:180px; resize:vertical}
+    .odw-form ::placeholder{color:#5f5e5b}
+    .odw-form input:focus, .odw-form select:focus, .odw-form textarea:focus{outline:none; border-color:var(--odw-gold); box-shadow:0 0 0 3px var(--odw-gold-soft)}
+    .odw-form [aria-invalid=true]{border-color:var(--odw-error)}
+    .odw-form__choices{display:flex; flex-wrap:wrap; gap:12px}
+    .odw-form__choice{position:relative}
+    .odw-form__choice input{position:absolute; opacity:0; width:1px; height:1px}
+    .odw-form__choice span{display:inline-block; padding:12px 20px; border:1px solid var(--odw-line-strong); font-size:14px; cursor:pointer; transition:all .2s; user-select:none}
+    .odw-form__choice span::before{content:""; display:inline-block; width:10px; height:10px; margin-right:10px; border:1px solid var(--odw-sub); vertical-align:0}
+    .odw-form__choice input[type=radio] + span::before{border-radius:50%}
+    .odw-form__choice input:checked + span{border-color:var(--odw-gold); background:var(--odw-gold-soft); color:#fff}
+    .odw-form__choice input:checked + span::before{background:var(--odw-gold); border-color:var(--odw-gold)}
+    .odw-form__choice input:focus-visible + span{box-shadow:0 0 0 3px var(--odw-gold-soft); border-color:var(--odw-gold)}
+    .odw-form__drop{position:relative; display:block; padding:36px 20px; text-align:center; border:1px dashed var(--odw-line-strong); background:var(--odw-field); cursor:pointer; transition:all .2s}
+    .odw-form__drop:hover, .odw-form__drop.is-over{border-color:var(--odw-gold); background:var(--odw-gold-soft)}
+    .odw-form__drop input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer}
+    .odw-form__drop-main{display:block; font-size:15px; color:var(--odw-text)}
+    .odw-form__drop-sub{display:block; margin-top:6px; font-size:12.5px; color:var(--odw-sub)}
+    .odw-form__drop-btn{display:inline-block; margin-top:16px; padding:8px 20px; border:1px solid var(--odw-gold); color:var(--odw-gold); font-size:13px; letter-spacing:.15em}
+    .odw-form__files{list-style:none; margin:12px 0 0; padding:0; font-size:13px}
+    .odw-form__files li{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--odw-line); color:var(--odw-text)}
+    .odw-form__files li span:last-child{color:var(--odw-sub); white-space:nowrap}
+    .odw-form__files button{margin-left:12px; padding:0 8px; font:inherit; font-size:12px; color:var(--odw-sub); background:none; border:1px solid var(--odw-line-strong); cursor:pointer}
+    .odw-form__total{margin:8px 0 0; font-size:12.5px; color:var(--odw-sub)}
+    .odw-form__total.is-over{color:var(--odw-error)}
+    .odw-form__agree{margin-top:40px; padding-top:32px; border-top:1px solid var(--odw-line)}
+    .odw-form__agree a{color:var(--odw-gold)}
+    .odw-form__hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+    .odw-form__actions{margin-top:32px; display:flex; flex-direction:column; align-items:flex-start; gap:14px}
+    .odw-form__submit{min-width:min(100%,320px); padding:20px 48px; font:inherit; font-size:15px; letter-spacing:.3em; color:#0b0b0c; background:var(--odw-gold); border:1px solid var(--odw-gold); cursor:pointer; transition:all .2s}
+    .odw-form__submit:hover{background:transparent; color:var(--odw-gold)}
+    .odw-form__submit:disabled{opacity:.5; cursor:wait}
+    .odw-form__status{margin:0; font-size:14px; line-height:1.8}
+    .odw-form__status.is-error{color:var(--odw-error)}
+    .odw-form__error{margin:0; font-size:12.5px; color:var(--odw-error)}
+    .odw-form__done{text-align:center; padding:40px 0}
+    .odw-form__done h3{margin:0 0 16px; font-size:22px; font-weight:400; letter-spacing:.15em; color:var(--odw-gold)}
+    .odw-form__done p{margin:0; color:var(--odw-sub)}
+  </style>
+
+  <p class="odw-form__eyebrow">Form</p>
+  <h2 class="odw-form__title" id="odw-form-title">フォームでご相談・お見積り</h2>
+  <p class="odw-form__lead">図面をそのまま添付して送れます。必須はお名前・メールアドレスなど4項目だけで、ほかはわかる範囲で結構です。<br>2営業日以内にメールでご返信いたします。</p>
+
+  <div class="odw-form__panel">
+    <form id="odw-contact" action="https://forminit.com/f/0ms1cbc0to0" method="post" enctype="multipart/form-data" novalidate>
+
+      <fieldset class="odw-form__field">
+        <legend>ご相談の内容<span class="odw-form__req">必須</span></legend>
+        <div class="odw-form__choices">
+          <label class="odw-form__choice"><input type="radio" name="fi-radio-category" value="建築パース・周辺3D" required><span>建築パース・周辺3D</span></label>
+          <label class="odw-form__choice"><input type="radio" name="fi-radio-category" value="ホームページ制作・運用"><span>ホームページ制作・運用</span></label>
+          <label class="odw-form__choice"><input type="radio" name="fi-radio-category" value="その他・まだ決めていない"><span>その他・まだ決めていない</span></label>
+        </div>
+        <p class="odw-form__error" id="err-category" hidden>ご相談の内容をお選びください。</p>
+      </fieldset>
+
+      <div class="odw-form__grid odw-form__grid--2" style="margin-top:32px">
+        <div class="odw-form__field">
+          <label for="odw-company">会社名<span class="odw-form__opt">任意</span></label>
+          <input type="text" id="odw-company" name="fi-sender-company" autocomplete="organization" placeholder="例）〇〇工務店">
+        </div>
+        <div class="odw-form__field">
+          <label for="odw-name">お名前<span class="odw-form__req">必須</span></label>
+          <input type="text" id="odw-name" name="fi-sender-fullName" autocomplete="name" placeholder="例）岡山 太郎" required>
+          <p class="odw-form__error" id="err-name" hidden>お名前をご記入ください。</p>
+        </div>
+        <div class="odw-form__field">
+          <label for="odw-email">メールアドレス<span class="odw-form__req">必須</span></label>
+          <input type="email" id="odw-email" name="fi-sender-email" autocomplete="email" inputmode="email" placeholder="例）info@example.co.jp" required>
+          <p class="odw-form__error" id="err-email" hidden>メールアドレスをご確認ください。</p>
+        </div>
+        <div class="odw-form__field">
+          <label for="odw-tel">電話番号<span class="odw-form__opt">任意</span></label>
+          <input type="tel" id="odw-tel" name="fi-text-tel" autocomplete="tel" inputmode="tel" placeholder="例）086-000-0000">
+          <p class="odw-form__hint">お急ぎの場合や、メールが届かないときにだけご連絡します。</p>
+        </div>
+      </div>
+
+      <!-- 建築パースを選んだときだけ出る質問 -->
+      <fieldset class="odw-form__block" data-show-for="建築パース・周辺3D" hidden>
+        <h3 class="odw-form__block-title">建築パースについて</h3>
+        <div class="odw-form__grid">
+          <fieldset class="odw-form__field">
+            <legend>ご希望の内容<span class="odw-form__opt">任意・複数可</span></legend>
+            <div class="odw-form__choices">
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-perse_menu" value="外観パース"><span>外観パース</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-perse_menu" value="周辺3D＋外観3案"><span>周辺3D＋外観3案</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-perse_menu" value="初回お試し（外観1枚）"><span>初回お試し（外観1枚）</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-perse_menu" value="相談して決めたい"><span>相談して決めたい</span></label>
+            </div>
+          </fieldset>
+          <div class="odw-form__grid odw-form__grid--2">
+            <div class="odw-form__field">
+              <label for="odw-site">敷地の所在地<span class="odw-form__opt">任意</span></label>
+              <input type="text" id="odw-site" name="fi-text-site_address" placeholder="例）岡山市北区〇〇町">
+              <p class="odw-form__hint">町名までで大丈夫です。周辺の建物は、国土交通省 PLATEAU の対象エリアで再現できます。</p>
+            </div>
+            <div class="odw-form__field">
+              <label for="odw-use">建物の用途<span class="odw-form__opt">任意</span></label>
+              <select id="odw-use" name="fi-select-building_use">
+                <option value="">選んでください</option>
+                <option>戸建住宅</option>
+                <option>集合住宅</option>
+                <option>店舗・事務所</option>
+                <option>医療・福祉施設</option>
+                <option>宿泊施設</option>
+                <option>分譲地</option>
+                <option>その他</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="odw-form__field">
+            <legend>パースの使い道<span class="odw-form__opt">任意・複数可</span></legend>
+            <div class="odw-form__choices">
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-purpose" value="販売・広告"><span>販売・広告</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-purpose" value="お施主様へのご提案"><span>お施主様へのご提案</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-purpose" value="近隣へのご説明"><span>近隣へのご説明</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-purpose" value="その他"><span>その他</span></label>
+            </div>
+          </fieldset>
+          <div class="odw-form__field">
+            <label for="odw-deadline">ご希望の納期<span class="odw-form__opt">任意</span></label>
+            <input type="text" id="odw-deadline" name="fi-text-deadline" placeholder="例）1月20日まで、2月中旬 など">
+            <p class="odw-form__hint">外観パース1枚は、資料がそろってから約5日でお届けしています。</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ホームページを選んだときだけ出る質問 -->
+      <fieldset class="odw-form__block" data-show-for="ホームページ制作・運用" hidden>
+        <h3 class="odw-form__block-title">ホームページについて</h3>
+        <div class="odw-form__grid">
+          <fieldset class="odw-form__field">
+            <legend>ご相談したいこと<span class="odw-form__opt">任意・複数可</span></legend>
+            <div class="odw-form__choices">
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-web_menu" value="新しく作りたい"><span>新しく作りたい</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-web_menu" value="作り直したい"><span>作り直したい</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-web_menu" value="更新・運用を任せたい"><span>更新・運用を任せたい</span></label>
+              <label class="odw-form__choice"><input type="checkbox" name="fi-checkbox-web_menu" value="問い合わせを増やしたい"><span>問い合わせを増やしたい</span></label>
+            </div>
+          </fieldset>
+          <div class="odw-form__grid odw-form__grid--2">
+            <div class="odw-form__field">
+              <label for="odw-url">今のホームページのURL<span class="odw-form__opt">任意</span></label>
+              <input type="text" id="odw-url" name="fi-text-current_url" inputmode="url" placeholder="例）https://example.co.jp">
+            </div>
+            <div class="odw-form__field">
+              <label for="odw-budget">ご予算の目安<span class="odw-form__opt">任意</span></label>
+              <select id="odw-budget" name="fi-select-budget">
+                <option value="">選んでください</option>
+                <option>まだ決めていない・相談したい</option>
+                <option>30万円まで</option>
+                <option>30万〜50万円</option>
+                <option>50万〜100万円</option>
+                <option>100万円以上</option>
+              </select>
+            </div>
+          </div>
+          <div class="odw-form__field">
+            <label for="odw-launch">公開したい時期<span class="odw-form__opt">任意</span></label>
+            <input type="text" id="odw-launch" name="fi-text-launch" placeholder="例）4月の新年度まで、未定 など">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="odw-form__block">
+        <div class="odw-form__grid">
+          <div class="odw-form__field">
+            <span id="odw-files-label" style="font-size:14px">図面・資料の添付<span class="odw-form__opt">任意</span></span>
+            <label class="odw-form__drop" id="odw-drop">
+              <input type="file" id="odw-files" name="fi-file-drawings[]" multiple
+                     accept=".pdf,.jpg,.jpeg,.png,.heic,.zip,application/pdf,image/*,application/zip"
+                     aria-labelledby="odw-files-label" aria-describedby="odw-files-hint">
+              <span class="odw-form__drop-main">ここにファイルをドラッグ、またはタップして選ぶ</span>
+              <span class="odw-form__drop-sub">平面図・立面図・配置図・イメージ写真など</span>
+              <span class="odw-form__drop-btn" aria-hidden="true">ファイルを選ぶ</span>
+            </label>
+            <p class="odw-form__hint" id="odw-files-hint">PDF・JPG・PNG・ZIPを、合計25MBまで送れます。手描きの図面をスマホで撮った写真でも大丈夫です。CADデータはZIPにまとめてお送りください。</p>
+            <ul class="odw-form__files" id="odw-file-list"></ul>
+            <p class="odw-form__total" id="odw-file-total" hidden></p>
+          </div>
+          <div class="odw-form__field">
+            <label for="odw-fileurl">大きいファイルの共有URL<span class="odw-form__opt">任意</span></label>
+            <input type="text" id="odw-fileurl" name="fi-text-file_url" inputmode="url" placeholder="例）ギガファイル便、Googleドライブなどの共有URL">
+            <p class="odw-form__hint">25MBを超える場合は、こちらにURLを貼ってください。</p>
+          </div>
+          <div class="odw-form__field">
+            <label for="odw-message">ご相談内容・ご質問<span class="odw-form__opt">任意</span></label>
+            <textarea id="odw-message" name="fi-text-message" placeholder="例）外観パースを2枚（昼と夕景）、販売チラシ用にお願いしたいです。"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- スパム対策（人には見えない欄です。消さないでください） -->
+      <div class="odw-form__hp" aria-hidden="true">
+        <label for="odw-hp">この欄は空のままにしてください</label>
+        <input type="text" id="odw-hp" name="hp_company_site" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="_gotcha" value="" style="display:none !important"><!-- Forminit のスパム対策欄 -->
+
+      <div class="odw-form__agree">
+        <label class="odw-form__choice">
+          <input type="checkbox" id="odw-agree" name="agree" value="yes" required>
+          <span><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span>
+        </label>
+        <p class="odw-form__error" id="err-agree" hidden>プライバシーポリシーへの同意をお願いします。</p>
+      </div>
+
+      <div class="odw-form__actions">
+        <button type="submit" class="odw-form__submit" id="odw-submit">送信する</button>
+        <p class="odw-form__status" id="odw-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="odw-form__done" id="odw-done" hidden tabindex="-1">
+      <h3>送信しました</h3>
+      <p>お問い合わせありがとうございます。2営業日以内に info@on-design-works.com からご返信いたします。<br>届かない場合は、迷惑メールフォルダもご確認ください。</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script>
+(function () {
+  // ▼ Forminit で作ったフォームのIDに書き換えてください
+  var FORM_ID = '0ms1cbc0to0';
+  var MAX_TOTAL = 25 * 1024 * 1024; // Forminit の上限：1回の送信で合計25MB
+  var MAIL = 'info@on-design-works.com';
+
+  var form = document.getElementById('odw-contact');
+  if (!form) return;
+  var fileInput = document.getElementById('odw-files');
+  var list = document.getElementById('odw-file-list');
+  var total = document.getElementById('odw-file-total');
+  var drop = document.getElementById('odw-drop');
+  var status = document.getElementById('odw-status');
+  var submit = document.getElementById('odw-submit');
+  var done = document.getElementById('odw-done');
+  var files = []; // 選ばれたファイル（あとから追加・削除できるように自前で持つ）
+
+  // ご相談の内容に合わせて質問を切り替える（隠れている欄は送らない）
+  function toggleBlocks() {
+    var checked = form.querySelector('input[name="fi-radio-category"]:checked');
+    var value = checked ? checked.value : '';
+    form.querySelectorAll('[data-show-for]').forEach(function (block) {
+      var show = block.getAttribute('data-show-for') === value;
+      block.hidden = !show;
+      block.disabled = !show;
+    });
+    document.getElementById('err-category').hidden = true;
+  }
+  form.querySelectorAll('input[name="fi-radio-category"]').forEach(function (r) {
+    r.addEventListener('change', toggleBlocks);
+  });
+  toggleBlocks();
+
+  // URLの ?type=perse / ?type=web で最初から選んだ状態にできる（各ページのボタン用）
+  var type = new URLSearchParams(location.search).get('type');
+  var preset = { perse: '建築パース・周辺3D', web: 'ホームページ制作・運用' }[type];
+  if (preset) {
+    var r = form.querySelector('input[name="fi-radio-category"][value="' + preset + '"]');
+    if (r) { r.checked = true; toggleBlocks(); }
+  }
+
+  function mb(bytes) {
+    return bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + 'KB' : (bytes / 1024 / 1024).toFixed(1) + 'MB';
+  }
+  function sum() { return files.reduce(function (s, f) { return s + f.size; }, 0); }
+
+  function renderFiles() {
+    list.innerHTML = '';
+    files.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.textContent = f.name;
+      var right = document.createElement('span');
+      right.textContent = mb(f.size);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '外す';
+      del.setAttribute('aria-label', f.name + ' を外す');
+      del.addEventListener('click', function () { files.splice(i, 1); renderFiles(); });
+      right.appendChild(del);
+      li.appendChild(name); li.appendChild(right);
+      list.appendChild(li);
+    });
+    var s = sum();
+    total.hidden = files.length === 0;
+    total.classList.toggle('is-over', s > MAX_TOTAL);
+    total.textContent = s > MAX_TOTAL
+      ? '合計 ' + mb(s) + '：25MBを超えています。一部を外すか、下の「大きいファイルの共有URL」をお使いください。'
+      : files.length + '件・合計 ' + mb(s) + '（25MBまで）';
+  }
+
+  function addFiles(fileList) {
+    Array.prototype.forEach.call(fileList, function (f) {
+      var dup = files.some(function (g) { return g.name === f.name && g.size === f.size; });
+      if (!dup) files.push(f);
+    });
+    fileInput.value = '';
+    renderFiles();
+  }
+  fileInput.addEventListener('change', function () { addFiles(fileInput.files); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); });
+  });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+
+  function showError(id, input, show) {
+    document.getElementById(id).hidden = !show;
+    if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
+    return !show;
+  }
+
+  function validate() {
+    var ok = true, first = null;
+    var cat = form.querySelector('input[name="fi-radio-category"]:checked');
+    if (!showError('err-category', null, !cat)) { ok = false; first = first || form.querySelector('input[name="fi-radio-category"]'); }
+    var name = document.getElementById('odw-name');
+    if (!showError('err-name', name, !name.value.trim())) { ok = false; first = first || name; }
+    var email = document.getElementById('odw-email');
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    if (!showError('err-email', email, !emailOk)) { ok = false; first = first || email; }
+    var agree = document.getElementById('odw-agree');
+    if (!showError('err-agree', null, !agree.checked)) { ok = false; first = first || agree; }
+    if (sum() > MAX_TOTAL) { ok = false; first = first || fileInput; }
+    if (first) first.focus();
+    return ok;
+  }
+
+  // 送る中身を組み立てる（空欄は送らない・複数選択は「、」でつなぐ）
+  function buildData() {
+    var raw = new FormData(form);
+    var data = new FormData();
+    var groups = {};
+    raw.forEach(function (value, key) {
+      if (key === '_gotcha') { data.append(key, value); return; } // Forminit のスパム対策欄
+      if (key.indexOf('fi-') !== 0) return;             // 同意欄・自前のスパム対策欄は送らない
+      if (key === 'fi-file-drawings[]') return;          // ファイルは下で入れ直す
+      if (typeof value === 'string' && value.trim() === '') return;
+      if (key.indexOf('fi-checkbox-') === 0) { (groups[key] = groups[key] || []).push(value); return; }
+      data.append(key, value);
+    });
+    Object.keys(groups).forEach(function (k) { data.append(k, groups[k].join('、')); });
+    files.forEach(function (f) { data.append('fi-file-drawings[]', f, f.name); });
+    data.append('fi-text-page', location.href);
+    return data;
+  }
+
+  function finish() {
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    status.classList.remove('is-error');
+    if (document.getElementById('odw-hp').value) return; // ロボットによる送信は無視
+    if (!validate()) {
+      status.classList.add('is-error');
+      status.textContent = sum() > MAX_TOTAL
+        ? '添付ファイルが合計25MBを超えています。'
+        : '入力内容をご確認ください。';
+      return;
+    }
+    var data = buildData();
+
+    if (FORM_ID === 'YOUR_FORM_ID') { // 設置前のプレビュー：送信しない
+      status.textContent = 'プレビューのため送信していません（フォームIDを設定すると送信されます）。';
+      setTimeout(finish, 900);
+      return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = '送信中…';
+    try {
+      var result;
+      if (window.Forminit) {
+        result = await new Forminit().submit(FORM_ID, data);
+      } else {
+        var res = await fetch('https://forminit.com/f/' + FORM_ID, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        var json = await res.json().catch(function () { return {}; });
+        result = res.ok && json.success !== false ? { data: json } : { error: json };
+      }
+      if (result && result.error) throw result.error;
+      finish();
+    } catch (err) {
+      status.classList.add('is-error');
+      status.textContent = '送信できませんでした。少し時間をおいてもう一度お試しいただくか、' + MAIL + ' へメールでお送りください。';
+      if (window.console) console.error('Forminit:', err);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = '送信する';
+    }
+  });
+})();
+</script>
 <section class="s "><div class="wrap"><div class="ttl rv"><p class="en" aria-hidden="true">Mail</p><div class="r"><h2>メールでお問い合わせください</h2></div></div><div class="body rv"><div class="mailbox">
 <p>敷地の所在地と、お手元の平面図・立面図（手描きでも結構です）をお送りいただければ、お見積りをご提示いたします。お打ち合わせはメールまたはオンライン（Zoom・Google Meet）にて承ります。</p>
 <code id="addr">info@on-design-works.com</code>
