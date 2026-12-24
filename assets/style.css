@@ -235,3 +235,48 @@ footer .meta { display: flex; justify-content: space-between; gap: 8px 16px; fle
 @media (max-width: 640px) { .gal.two { grid-template-columns: minmax(0, 1fr); } }
 .gal img { aspect-ratio: auto; }
 .wk.wide .cmp { max-height: none; }
+
+/* Instagram への入口（12/24）。トップの帯＝.ig、下の帯＝.igf、運営者情報＝.iga、アイコン＝.igi */
+.ig { display: grid; gap: clamp(20px, 2.4vw, 32px); text-decoration: none; }
+.ig:focus-visible { outline-offset: 8px; }
+.igs { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.igs span { position: relative; display: block; width: 100%; overflow: hidden; background: var(--bg3); }
+.igs span:nth-child(1) { grid-area: 1 / 1 / span 2 / auto; }
+.igs span:nth-child(2) { grid-area: 1 / 2; aspect-ratio: 4 / 3; }
+.igs span:nth-child(3) { grid-area: 2 / 2; aspect-ratio: 4 / 3; }
+.igs span:nth-child(4) { grid-area: 1 / 3 / span 2 / auto; }
+.igs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.igb { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.igh { font-size: clamp(15px, 1.4vw, 18px); letter-spacing: .06em; line-height: 1.6; color: var(--ink2); }
+.igp { display: inline-block; }
+.igf, .iga { display: flex; width: fit-content; align-items: center; gap: 16px; min-height: 48px; }
+.igf { margin-top: 10px; color: var(--ink2); text-decoration: none; letter-spacing: .14em; transition: color .3s; }
+.iga { margin-block: -9px; }
+/* 公式の決まり：29px より小さくしない・まわりに大きさの半分（16px）以上あける・形は変えず1色で（白。金色の上では黒） */
+.igi { flex: none; width: 32px; height: 32px; transition: filter .3s; }
+.igbtn:hover .igi { filter: brightness(0); }
+.btn.igbtn { gap: 16px; padding-block: 15px; min-height: 64px; white-space: nowrap; }
+@media (hover: hover) {
+  .igs img { transition: transform 1.2s ease; }
+  .ig:hover .igs img { transform: scale(1.03); }
+  .ig:hover .btn { background: var(--gold); color: var(--bg); }
+  .ig:hover .igi { filter: brightness(0); }
+  .igf:hover { color: var(--gold); }
+}
+@media (max-width: 640px) {
+  .igs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .igs span:nth-child(1) { grid-area: 1 / 1 / auto / span 2; aspect-ratio: 3 / 2; }
+  .igs span:nth-child(2) { grid-area: 2 / 1; }
+  .igs span:nth-child(3) { grid-area: 3 / 1; }
+  .igs span:nth-child(4) { grid-area: 2 / 2 / span 2 / auto; }
+  .igb { display: grid; justify-items: stretch; }
+  .igb .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv .igs span { opacity: 0; transform: translateY(18px); }
+  .js .rv.on .igs span { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+  .js .rv.on .igs span:nth-child(2) { transition-delay: .1s; }
+  .js .rv.on .igs span:nth-child(3) { transition-delay: .2s; }
+  .js .rv.on .igs span:nth-child(4) { transition-delay: .3s; }
+}
+@media (prefers-reduced-motion: reduce) { .ig:hover .igs img { transform: none; } }
