@@ -1,0 +1,22 @@
+/* 見本「図面→白い3D→完成パース」（2026-12-24）。トップと /works/ で使う */
+section.s.prs { padding-bottom: 0; }
+.pr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 24px clamp(16px, 2vw, 28px); }
+.pr figure { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.pr img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg3); }
+.pr .fin { grid-column: 2; grid-row: 1 / span 2; }
+.pr .fin picture { flex: 1; display: block; position: relative; min-height: 0; aspect-ratio: 4 / 3; }
+.pr .fin img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.pr figcaption { padding-top: 12px; line-height: 1.7; }
+.pr figcaption b { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-weight: 400; font-size: 16px; letter-spacing: .1em; }
+.pr figcaption i { font-family: var(--disp); font-style: normal; font-size: 20px; line-height: 1; color: var(--gold); letter-spacing: .06em; }
+.pr figcaption p { margin-top: 4px; font-size: 12px; color: #a3a19b; }
+.prs .ttl .r span, .pr figcaption span, .prn span { display: inline-block; }
+.prn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: #a3a19b; }
+.prn a { color: var(--gold); text-decoration: none; letter-spacing: .14em; min-height: 44px; display: inline-flex; align-items: center; }
+.prn a:hover { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 700px) {
+  .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .pr .fin { grid-column: 1 / 3; grid-row: 2; }
+  .pr .fin picture { flex: none; aspect-ratio: auto; }
+  .pr .fin img { position: static; height: auto; aspect-ratio: 4 / 3; }
+}

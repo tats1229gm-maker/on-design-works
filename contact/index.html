@@ -225,15 +225,15 @@
               <input type="text" id="odw-url" name="fi-text-current_url" inputmode="url" placeholder="例）https://example.co.jp">
             </div>
             <div class="odw-form__field">
-              <label for="odw-budget">ご予算の目安<span class="odw-form__opt">任意</span></label>
-              <select id="odw-budget" name="fi-select-budget">
+              <label for="odw-budget">ご希望のプラン<span class="odw-form__opt">任意</span></label>
+              <select id="odw-budget" name="fi-select-budget" aria-describedby="odw-budget-hint">
                 <option value="">選んでください</option>
-                <option>まだ決めていない・相談したい</option>
-                <option>30万円まで</option>
-                <option>30万〜50万円</option>
-                <option>50万〜100万円</option>
-                <option>100万円以上</option>
+                <option>制作費0円・月額5,000円</option>
+                <option>6ページ以上にしたい</option>
+                <option>更新の回数を増やしたい</option>
+                <option>相談して決めたい</option>
               </select>
+              <p class="odw-form__hint" id="odw-budget-hint"><span style="display:inline-block">月額5,000円は、</span><span style="display:inline-block">最低12か月・</span><span style="display:inline-block">5ページまで・</span><span style="display:inline-block">月2回の更新込みです。</span></p>
             </div>
           </div>
           <div class="odw-form__field">
@@ -340,6 +340,11 @@
   if (preset) {
     var r = form.querySelector('input[name="fi-radio-category"][value="' + preset + '"]');
     if (r) { r.checked = true; toggleBlocks(); }
+  }
+  // ?type=perse&free=1 なら「初回無料」も選んだ状態にする（トップの最初の画面のボタン用。外すこともできる）
+  if (type === 'perse' && new URLSearchParams(location.search).get('free') === '1') {
+    var fr = form.querySelector('input[name="fi-checkbox-perse_menu"][value^="初回無料"]');
+    if (fr) fr.checked = true;
   }
 
   function mb(bytes) {
